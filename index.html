@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffe6f0,#fff0f6);
+  font-family:'Nunito',system-ui,-apple-system;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:24px;
+  border-radius:26px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 25px 45px rgba(0,0,0,.2);
+}
+
+h1{
+  color:#ff4d88;
+  font-weight:900;
+}
+
+#gif{
+  width:180px;
+  margin:10px auto;
+}
+
+.buttons{
+  position:relative;
+  height:160px;
+  margin-top:15px;
+}
+
+button{
+  border:none;
+  border-radius:40px;
+  padding:14px 30px;
+  font-size:20px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d88;
+  color:white;
+  animation:grow 3s infinite alternate ease-in-out;
+}
+
+@keyframes grow{
+  from{transform:scale(1)}
+  to{transform:scale(1.12)}
+}
+
+#no{
+  background:#e0e0e0;
+  position:absolute;
+}
+
+#counter{
+  margin-top:8px;
+  color:#ff4d88;
+  font-weight:700;
+}
+
+#reasons{
+  display:none;
+  background:#fff0f6;
+  border-radius:18px;
+  padding:14px;
+  margin-top:14px;
+  color:#ff4d88;
+  font-size:15px;
+}
+
+/* YES SCREEN */
+#yesScreen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ffe6f0,#fff0f6);
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:9999;
+}
+
+#yesScreen h1{
+  font-size:34px;
+  color:#ff4d88;
+}
+
+.confetti{
+  position:fixed;
+  top:-10px;
+  font-size:24px;
+  animation:fall 3s linear infinite;
+}
+@keyframes fall{
+  from{transform:translateY(0)}
+  to{transform:translateY(110vh)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <img id="gif"
+  src="https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif">
+
+  <h1>Will you be my Valentine, BB? 💖🥹</h1>
+  <p>Be honest… your heart already knows 😌💘</p>
+
+  <div class="buttons">
+    <button id="yes">Yes 😍💖</button>
+    <button id="no">No 😢</button>
+  </div>
+
+  <div id="counter">No clicks: 0 😼</div>
+
+  <div id="reasons">
+    <strong>Why you should click Yes 🥹💗</strong><br><br>
+    • I’ll be the happiest person ever 💖<br>
+    • Unlimited pappis 😘💋<br>
+    • Sushi 🍣 + Matcha 🍵<br>
+    • Dudu & Bubu already approve 🐻🐼<br><br>
+    <strong>So… YES? 😤💘</strong>
+  </div>
+
+</div>
+
+<div id="yesScreen">
+  <h1>YES ACCEPTED 💖🎉</h1>
+  <p>
+    BB is officially my Valentine 😭💘<br>
+    Best decision ever 🥰
+  </p>
+
+  <img src="https://media.giphy.com/media/26FPJGjhefSJuaRhu/giphy.gif"
+       style="width:200px;margin-top:10px;">
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const counter = document.getElementById("counter");
+const gif = document.getElementById("gif");
+const reasons = document.getElementById("reasons");
+
+let noClicks = 0;
+
+/* Web Audio cute sound */
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playBeep(){
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type="sine";
+  osc.frequency.value=600;
+  gain.gain.value=0.08;
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.08);
+}
+
+const sadGifs = [
+  "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
+  "https://media.giphy.com/media/xUPGcguWZHRC2HyBRS/giphy.gif",
+  "https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif"
+];
+
+function moveNo(){
+  playBeep();
+  noClicks++;
+  counter.innerText = `No clicks: ${noClicks} 😼`;
+  gif.src = sadGifs[Math.floor(Math.random()*sadGifs.length)];
+
+  let scale = Math.max(0.4,1-noClicks*0.08);
+  noBtn.style.transform =
+    `scale(${scale}) translate(${Math.random()*200}px,${Math.random()*100}px)`;
+
+  if(noClicks === 3){
+    reasons.style.display = "block";
+  }
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+yesBtn.addEventListener("click", ()=>{
+  document.getElementById("yesScreen").style.display="flex";
+  for(let i=0;i<80;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.innerHTML=["💖","🎉","✨","🥹","💘"][Math.floor(Math.random()*5)];
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+});
+</script>
+
+</body>
+</html>
